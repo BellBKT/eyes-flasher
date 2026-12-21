@@ -1,0 +1,13 @@
+{
+  "name": "Dasai Eyes (firmware + 42 eyes)",
+  "version": "2.0",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        { "path": "https://raw.githubusercontent.com/BellBKT/Dasai-Eye-Lab/08484b569f9bdceecf82bd0aeb10b758af76ab68/firmware/dasai_mochi_v2.ino.merged.bin", "offset": 0 },
+        { "path": "https://raw.githubusercontent.com/BellBKT/Dasai-Eye-Lab/08484b569f9bdceecf82bd0aeb10b758af76ab68/firmware/littlefs.bin", "offset": 3211264 }
+      ]
+    }
+  ]
+}
