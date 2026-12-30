@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dasai Eyes (ESP32-S3) — แฟลช &amp; คู่มือต่อสาย | Eyes Flasher</title>
+  <meta name="description" content="ติดตั้งเฟิร์มแวร์ Dasai Eyes ลงบอร์ด ESP32-S3-N16R8 MINI พร้อมคู่มือต่อสายจอ ST7789 แอมป์ MAX98357A และวิธีคุมผ่าน Wi-Fi">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+</head>
+<body class="theme-dasai">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="8" cy="12" r="3.2" stroke="#22d3ee" stroke-width="2"/>
+            <circle cx="16" cy="12" r="3.2" stroke="#ff7a1a" stroke-width="2"/>
+          </svg>
+        </span>
+        <span>EYES FLASHER</span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+
+      <nav id="nav-links" class="nav-links" aria-label="เมนูหลัก">
+        <a href="index.html">หน้าแรก</a>
+        <a class="active" href="dasai.html">Dasai Eyes (S3)</a>
+        <a href="halloween.html">Halloween Eyes (C3)</a>
+        <a href="troubleshoot.html">แก้ปัญหา &amp; FAQ</a>
+      </nav>
+
+      <div id="browser-status" class="status-pill" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="status-text">กำลังตรวจสอบเบราว์เซอร์...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="compat-banner" class="compat-banner" hidden role="status">
+      <span aria-hidden="true">⚠️</span>
+      <span class="compat-msg"></span>
+    </div>
+
+    <!-- Header -->
+    <section class="hero" style="padding-bottom:18px;">
+      <span class="eyebrow">PROJECT 01 • ESP32-S3-N16R8 MINI + ST7789 + MAX98357A</span>
+      <h1>Dasai Eyes — ติดตั้งเฟิร์มแวร์ &amp; คู่มือฉบับเต็ม</h1>
+      <p class="lead">
+        หน้าจอตาอัจฉริยะพร้อมเสียงพูด/เอฟเฟกต์และชุด GIF 42 แบบในตัว ควบคุมและอัปโหลดภาพเพิ่มได้ผ่าน Wi-Fi โดยตรง
+      </p>
+
+      <nav class="step-nav" aria-label="ข้ามไปยังขั้นตอน">
+        <a class="step-pill" href="#step-flash"><span class="step-num">⚡</span>แฟลชลงบอร์ด</a>
+        <a class="step-pill" href="#step-parts"><span class="step-num">1</span>อุปกรณ์ที่ต้องใช้</a>
+        <a class="step-pill" href="#step-wiring"><span class="step-num">2</span>ผังต่อสาย &amp; ขาห้ามใช้</a>
+        <a class="step-pill" href="#step-wifi"><span class="step-num">3</span>เชื่อม Wi-Fi &amp; หมุนจอ</a>
+        <a class="step-pill" href="#step-check"><span class="step-num">4</span>เช็กลิสต์แก้ปัญหา</a>
+      </nav>
+    </section>
+
+    <!-- Flasher Box -->
+    <section id="step-flash" class="section" style="padding-top:8px;">
+      <div class="grid-2">
+        <div class="card card-cyan">
+          <div class="flash-option-head">
+            <span class="badge badge-cyan" style="margin:0">ตัวเลือก A • แนะนำสำหรับอัปเดต</span>
+            <span class="badge badge-muted" style="margin:0">~16 MB</span>
+          </div>
+          <h2 style="margin-top:12px;">ติดตั้งเฟิร์มแวร์อย่างเดียว</h2>
+          <p style="color:var(--text-soft); margin:0 0 16px;">
+            อัปเดตเฉพาะตัวโปรแกรมของบอร์ด <strong>ไม่แตะต้อง GIF และเสียงที่คุณเพิ่มไว้ในบอร์ด</strong> ใช้เวลาแฟลชเร็วกว่ามาก
+          </p>
+          <div class="spacer"></div>
+          <esp-web-install-button manifest="manifest-dasai-fw.json">
+            <button slot="activate" class="btn btn-cyan">⚡ ติดตั้งเฟิร์มแวร์ (Firmware Only)</button>
+            <span slot="unsupported" class="warn-text" style="font-size:13.5px">เบราว์เซอร์ไม่รองรับ กรุณาใช้ Chrome หรือ Edge บนคอมพิวเตอร์</span>
+            <span slot="not-allowed" class="warn-text" style="font-size:13.5px">ต้องเปิดผ่าน HTTPS หรือ localhost เท่านั้น</span>
+          </esp-web-install-button>
+        </div>
+
+        <div class="card card-warn">
+          <div class="flash-option-head">
+            <span class="badge badge-amber" style="margin:0">ตัวเลือก B • ติดตั้งครั้งแรก / รีเซ็ตใหม่</span>
+            <span class="badge badge-muted" style="margin:0">~29 MB</span>
+          </div>
+          <h2 style="margin-top:12px;">ติดตั้งทั้งหมด (เฟิร์มแวร์ + GIF 42 แบบ)</h2>
+          <p style="color:var(--text-soft); margin:0 0 16px;">
+            <strong class="warn-text">⚠️ จะลบ GIF ที่คุณเพิ่มเองทั้งหมด</strong> แล้วเขียนชุดเริ่มต้น 42 แบบลงบอร์ดใหม่ ใช้เวลานานกว่าตัวเลือก A ห้ามถอดสาย USB ระหว่างกำลังเขียนข้อมูล
+          </p>
+          <div class="spacer"></div>
+          <esp-web-install-button manifest="manifest-dasai-full.json">
+            <button slot="activate" class="btn btn-ghost">📦 ติดตั้งทั้งหมด (Full Install)</button>
+            <span slot="unsupported" class="warn-text" style="font-size:13.5px">เบราว์เซอร์ไม่รองรับ กรุณาใช้ Chrome หรือ Edge บนคอมพิวเตอร์</span>
+            <span slot="not-allowed" class="warn-text" style="font-size:13.5px">ต้องเปิดผ่าน HTTPS หรือ localhost เท่านั้น</span>
+          </esp-web-install-button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3>ถ้าเสียบสายแล้วมองไม่เห็นพอร์ตหรือเชื่อมต่อไม่ได้</h3>
+        <ol class="ordered-steps">
+          <li>ตรวจว่าเสียบสาย <strong>USB-C ช่องที่ใช้แฟลช</strong> และเป็นสาย USB ที่ส่งข้อมูลได้ (ไม่ใช่สายชาร์จอย่างเดียว)</li>
+          <li>กดปุ่ม <code>BOOT</code> บนบอร์ดค้างไว้ → กดแล้วปล่อยปุ่ม <code>RST</code> 1 ครั้ง → ปล่อยปุ่ม <code>BOOT</code></li>
+          <li>กดปุ่มติดตั้งด้านบนใหม่อีกครั้ง แล้วเลือกพอร์ตที่ขึ้นมา</li>
+          <li>เมื่อติดตั้งเสร็จสมบูรณ์ <strong>กดปุ่ม <code>RST</code> 1 ครั้ง</strong> เพื่อเริ่มทำงาน</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Step 1: BOM -->
+    <section id="step-parts" class="section">
+      <div class="section-head">
+        <h2>1) อุปกรณ์ที่ต้องเตรียม</h2>
+        <p>ถอดสาย USB ออกจากบอร์ดทุกครั้งก่อนเริ่มต่อสาย ต่อให้ครบและตรวจซ้ำก่อนจ่ายไฟ</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ชิ้นส่วน</th>
+              <th>รุ่น / สเปกที่แนะนำ</th>
+              <th>หมายเหตุ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>บอร์ดไมโครคอนโทรลเลอร์</strong></td>
+              <td>DIYMORE ESP32-S3-N16R8 MINI</td>
+              <td>ต้องเป็นรุ่น Flash 16 MB, PSRAM 8 MB</td>
+            </tr>
+            <tr>
+              <td><strong>หน้าจอแสดงผล</strong></td>
+              <td>ST7789 1.3 นิ้ว 240×240 SPI</td>
+              <td>โมดูลรุ่นที่ <strong>ไม่มีขา CS</strong> (7 ขา)</td>
+            </tr>
+            <tr>
+              <td><strong>แอมป์ขยายเสียง</strong></td>
+              <td>MAX98357A I2S 3W</td>
+              <td>ต่อไฟ 5V (VIN) เพื่อเสียงดังชัดเจน</td>
+            </tr>
+            <tr>
+              <td><strong>ลำโพง</strong></td>
+              <td>ลำโพงขนาดเล็ก 4–8 โอห์ม 3W</td>
+              <td>ต่อเข้าขั้ว + และ − ของแอมป์ MAX98357A</td>
+            </tr>
+            <tr>
+              <td><strong>สาย USB-C</strong></td>
+              <td>สาย USB-C ชนิดส่งข้อมูล (Data Cable)</td>
+              <td>สายชาร์จอย่างเดียวจะไม่เห็นพอร์ตในคอมพิวเตอร์</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Step 2: Wiring -->
+    <section id="step-wiring" class="section">
+      <div class="section-head">
+        <h2>2) ผังต่อสายละเอียด (ST7789 + MAX98357A)</h2>
+        <p>กราวด์ (<code>GND</code>) ของจอ แอมป์ และบอร์ด ต้องต่อถึงกันทั้งหมด</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-cyan">
+          <h3>จอ ST7789 → บอร์ด ESP32-S3</h3>
+          <p class="danger-text" style="font-size:14px; margin:0 0 12px;">⚠️ ขา VCC ของจอต้องต่อ <strong>3V3 เท่านั้น ห้ามต่อ VIN (5V)</strong></p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>ขาบนจอ ST7789</th><th>ขาบนบอร์ด ESP32-S3</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>VCC</code></td><td><span class="pin-chip pwr">3V3</span></td></tr>
+                <tr><td><code>GND</code></td><td><span class="pin-chip gnd">GND</span></td></tr>
+                <tr><td><code>SCL</code></td><td><span class="pin-chip">IO12</span></td></tr>
+                <tr><td><code>SDA</code></td><td><span class="pin-chip">IO11</span></td></tr>
+                <tr><td><code>RES</code></td><td><span class="pin-chip">IO8</span></td></tr>
+                <tr><td><code>DC</code></td><td><span class="pin-chip">IO9</span></td></tr>
+                <tr><td><code>BLK</code></td><td><span class="pin-chip">IO7</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card card-cyan">
+          <h3>แอมป์ MAX98357A → บอร์ด ESP32-S3</h3>
+          <p style="color:var(--text-soft); font-size:14px; margin:0 0 12px;">ต่อ <code>VIN</code> ที่ 5V จาก USB (ต่อ 3V3 ได้แต่เสียงจะเบากว่า)</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>ขาบนแอมป์</th><th>ขาบนบอร์ด / ลำโพง</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>VIN</code></td><td><span class="pin-chip pwr">VIN (5V)</span></td></tr>
+                <tr><td><code>GND</code></td><td><span class="pin-chip gnd">GND</span></td></tr>
+                <tr><td><code>BCLK</code></td><td><span class="pin-chip">IO4</span></td></tr>
+                <tr><td><code>LRC</code></td><td><span class="pin-chip">IO5</span></td></tr>
+                <tr><td><code>DIN</code></td><td><span class="pin-chip">IO6</span></td></tr>
+                <tr><td><code>SD, GAIN</code></td><td><span class="badge badge-muted" style="margin:0">ปล่อยลอย ไม่ต้องต่อ</span></td></tr>
+                <tr><td><code>ขั้ว + และ −</code></td><td>ต่อเข้าสายลำโพง 4–8 Ω 3W</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forbidden Pins -->
+      <div class="card card-danger" style="margin-top:18px;">
+        <h3 class="danger-text">🚫 ขาที่ห้ามนำไปใช้งานบนบอร์ด ESP32-S3-N16R8 MINI</h3>
+        <ul class="spec-list" style="margin-bottom:0;">
+          <li><code>IO26, IO33–IO37</code> — ถูกใช้งานภายในกับหน่วยความจำ Flash และ PSRAM ของรุ่น N16R8</li>
+          <li><code>IO0, IO3, IO45, IO46</code> — ขา Strapping สำหรับกำหนดโหมดบูตของชิป</li>
+          <li><code>TX, RX</code> — ขาพอร์ตสื่อสาร UART0</li>
+          <li><code>IO19, IO20</code> — ขาสัญญาณ USB-C ของบอร์ด</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Step 3: Wi-Fi Control -->
+    <section id="step-wifi" class="section">
+      <div class="section-head">
+        <h2>3) เชื่อมต่อ Wi-Fi ตั้งค่า &amp; หมุนจอหลังแฟลช</h2>
+        <p>หลังแฟลชเสร็จให้กดปุ่ม <code>RST</code> 1 ครั้ง บอร์ดจะปล่อยสัญญาณ Wi-Fi ให้เชื่อมต่อได้ทันที</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-cyan">
+          <h3>ข้อมูล Wi-Fi ของบอร์ด (กดคัดลอกได้เลย)</h3>
+          <div class="cred-box">
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">ชื่อ Wi-Fi (SSID)</span>
+                <span class="cred-val">DasaiEyes</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="DasaiEyes">คัดลอก</button>
+            </div>
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">รหัสผ่าน (Password)</span>
+                <span class="cred-val">dasai1234</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="dasai1234">คัดลอก</button>
+            </div>
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">หน้าเว็บตั้งค่า (ต้องพิมพ์ http://)</span>
+                <span class="cred-val">http://192.168.4.1</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="http://192.168.4.1">คัดลอก</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>สิ่งที่ตั้งค่าและปรับแต่งได้ผ่าน Wi-Fi (บันทึกถาวรลงบอร์ด)</h3>
+          <ul class="spec-list">
+            <li><strong>หมุนหน้าจอ:</strong> เลือกมุม <code>0° / 90° / 180° / 270°</code> ให้ตรงแนวที่ติดตั้งจริง</li>
+            <li><strong>ปรับความดังลำโพง:</strong> เลื่อนระดับเสียงได้ตั้งแต่ <code>0% – 100%</code></li>
+            <li><strong>ตั้งเวลาสลับตา:</strong> กำหนดช่วงเวลาแสดงแต่ละตา ต่ำสุด <code>3–120 วินาที</code> ถึง สูงสุด <code>3–300 วินาที</code></li>
+            <li><strong>เพิ่ม GIF ตาใหม่ผ่าน Wi-Fi ได้เลย:</strong> อัปโหลดไฟล์ <code>.gif</code> (แนะนำ <code>240×240 px</code>) ตั้งชื่อตา และเลือกเสียงได้ 3 แบบ — เงียบ, ยืมเสียงตาเดิม, หรืออัปโหลดไฟล์เสียงเอง (ระบบแปลงเป็น 16 kHz 8-bit ไม่เกิน 8 วินาทีให้อัตโนมัติ)</li>
+            <li><strong>จัดการรายการตา &amp; พื้นที่เก็บไฟล์:</strong> เปิด/ปิดตาทีละแบบ หรือเปิด/ปิดทั้งหมด, เปลี่ยนชื่อ, ข้ามไปตาถัดไป, รีสตาร์ทบอร์ด และดูแถบพื้นที่ LittleFS คงเหลือ</li>
+          </ul>
+          <p class="warn-text" style="font-size:13.5px; margin:4px 0 0;">
+            ⚠️ หากมือถือแจ้ง "ไม่มีอินเทอร์เน็ต" ให้เลือกอยู่กับเครือข่าย <code>DasaiEyes</code> ต่อ และปิดข้อมูลมือถือ (4G/5G) ชั่วคราวก่อนเปิด <code>http://192.168.4.1</code>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="card">
+          <span class="badge badge-cyan">ตัวอย่างการใช้งาน 1</span>
+          <h3>เพิ่ม GIF ตาใหม่พร้อมเสียงผ่านมือถือ</h3>
+          <ol class="ordered-steps">
+            <li>เตรียมไฟล์ <code>.gif</code> ขนาด <code>240×240 px</code> (และไฟล์เสียง MP3/WAV ถ้าอยากใส่เสียง)</li>
+            <li>ต่อ Wi-Fi <code>DasaiEyes</code> แล้วเปิด <code>http://192.168.4.1</code></li>
+            <li>ไปที่กล่อง <strong>"เพิ่ม GIF ใหม่"</strong> เลือกไฟล์ ตั้งชื่อตา เลือกเสียง แล้วกดอัปโหลด — บอร์ดจะเล่นตาใหม่ทันทีโดยไม่ต้องเสียบคอม</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-cyan">ตัวอย่างการใช้งาน 2</span>
+          <h3>ติดตั้งในรถ / โต๊ะคอมแล้วจอเอียงหรือเสียงดังไป</h3>
+          <ol class="ordered-steps">
+            <li>เข้าหน้าเว็บ <code>http://192.168.4.1</code></li>
+            <li>กดปุ่มหมุนจอ <code>90° / 180° / 270°</code> จนภาพตั้งตรงตามเคสที่ใส่</li>
+            <li>เลื่อนแถบความดังลงมาที่ <code>30%–50%</code> — ค่าทั้งหมดบันทึกถาวร เปิดเครื่องรอบหน้าไม่ต้องตั้งใหม่</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-cyan">ตัวอย่างการใช้งาน 3</span>
+          <h3>คัดเปิดเฉพาะสีหน้าตาที่ชอบ</h3>
+          <ol class="ordered-steps">
+            <li>เลื่อนลงมาที่ส่วน <strong>"รายการตา"</strong> แล้วกดปุ่ม <strong>"ปิดทั้งหมด"</strong></li>
+            <li>ติ๊กเปิดเฉพาะ 5–6 สีหน้าที่อยากให้วนแสดง</li>
+            <li>ปรับช่อง "แสดงแต่ละตา" เป็น <code>10 ถึง 20 วินาที</code> แล้วกด <strong>"ใช้"</strong></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Checklist & Troubleshooting -->
+    <section id="step-check" class="section">
+      <div class="section-head">
+        <h2>4) เช็กลิสต์หลังต่อสาย &amp; แก้ปัญหาที่พบบ่อย</h2>
+        <p>กดที่หัวข้อเพื่อดูวิธีตรวจสอบ</p>
+      </div>
+
+      <div class="accordion-list">
+        <details class="acc" open>
+          <summary>เช็กก่อนจ่ายไฟ: ต้องตรวจอะไรบ้าง?</summary>
+          <div class="acc-body">
+            <ol>
+              <li>ตรวจว่าไม่มีสายหลวม สลับขา หรือขาไฟแตะกัน (โดยเฉพาะ 3V3 กับ GND)</li>
+              <li>เสียบสาย USB-C: ไฟบนบอร์ดต้องติดและไฟพื้นหลังจอต้องสว่าง</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>จอดำ แต่ไฟพื้นหลังจอสว่าง</summary>
+          <div class="acc-body">
+            <p>ตรวจสายสัญญาณ <code>RES (IO8)</code>, <code>DC (IO9)</code>, <code>SCL (IO12)</code> และ <code>SDA (IO11)</code> ว่าเสียบแน่นและไม่สลับขากัน</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>สีแดงกับน้ำเงินสลับกัน หรือภาพเป็นริ้ว/เส้น</summary>
+          <div class="acc-body">
+            <p>สายจัมเปอร์อาจยาวเกินไปหรือหลวม ลองใช้สายที่สั้นลงและแน่นขึ้น หากยังไม่หายอาจต้องลดความเร็ว SPI ในเฟิร์มแวร์</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>ไม่มีเสียงออกจากลำโพง</summary>
+          <div class="acc-body">
+            <p>ตรวจสาย <code>BCLK (IO4)</code>, <code>LRC (IO5)</code>, <code>DIN (IO6)</code> ตรวจไฟเลี้ยง <code>VIN</code>/<code>GND</code> และตรวจสอบว่าขา <code>SD</code> ของแอมป์ <strong>ไม่ได้ต่อลง GND</strong> (ต้องปล่อยลอย)</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="btn-row" style="margin-top:20px;">
+        <a class="btn btn-ghost btn-sm" href="troubleshoot.html">ดูศูนย์แก้ปัญหารวมทั้งหมด →</a>
+        <a class="btn btn-ghost btn-sm" href="halloween.html">ไปหน้า Halloween Eyes →</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p style="margin:0;">ต้นฉบับ Dasai Eyes โดย <a href="https://github.com/BellBKT/Dasai-Eye-Lab" target="_blank" rel="noopener">BellBKT/Dasai-Eye-Lab</a> • แฟลชผ่าน <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener">ESP Web Tools</a></p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halloween Pumpkin Eyes (ESP32-C3 ×2) — คู่มือ &amp; ผังต่อสาย | Eyes Flasher</title>
+  <meta name="description" content="คู่มือฉบับเต็มสำหรับ Halloween Pumpkin Eyes (ESP32-C3 Super Mini x2 + จอกลม GC9A01) ผังต่อสาย SLAVE/MASTER ลำดับแฟลชอ่าน MAC และวิธีคุมผ่าน Wi-Fi">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-halloween">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="8" cy="12" r="3.2" stroke="#22d3ee" stroke-width="2"/>
+            <circle cx="16" cy="12" r="3.2" stroke="#ff7a1a" stroke-width="2"/>
+          </svg>
+        </span>
+        <span>EYES FLASHER</span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+
+      <nav id="nav-links" class="nav-links" aria-label="เมนูหลัก">
+        <a href="index.html">หน้าแรก</a>
+        <a href="dasai.html">Dasai Eyes (S3)</a>
+        <a class="active" href="halloween.html">Halloween Eyes (C3)</a>
+        <a href="troubleshoot.html">แก้ปัญหา &amp; FAQ</a>
+      </nav>
+
+      <div id="browser-status" class="status-pill" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="status-text">กำลังตรวจสอบเบราว์เซอร์...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="compat-banner" class="compat-banner" hidden role="status">
+      <span aria-hidden="true">⚠️</span>
+      <span class="compat-msg"></span>
+    </div>
+
+    <!-- Header -->
+    <section class="hero" style="padding-bottom:18px;">
+      <span class="eyebrow amber">PROJECT 02 • ESP32-C3 SUPER MINI ×2 + GC9A01 ×2 + ESP-NOW</span>
+      <h1>Halloween Pumpkin Eyes — คู่มือ &amp; ผังต่อสายฉบับเต็ม</h1>
+      <p class="lead">
+        จอกลมคู่ซิงก์ไร้สายผ่าน ESP-NOW ปรับแต่งรูป/GIF พฤติกรรมดวงตา และแฟลชตรงจากเบราว์เซอร์ผ่าน Eye Studio โดยไม่ต้องใช้ Arduino IDE
+      </p>
+
+      <div class="btn-row" style="margin-bottom:18px;">
+        <a class="btn btn-amber" href="https://bellbkt.github.io/Halloween-eyes-by-BellBKT/" target="_blank" rel="noopener">🎃 เปิด Eye Studio + Flasher ↗</a>
+        <a class="btn btn-ghost" href="#step-wiring-slave">ดูผังต่อสาย SLAVE / MASTER ↓</a>
+      </div>
+
+      <nav class="step-nav" aria-label="ข้ามไปยังขั้นตอน">
+        <a class="step-pill" href="#step-parts"><span class="step-num">1</span>เตรียมอุปกรณ์</a>
+        <a class="step-pill" href="#step-wiring-slave"><span class="step-num">2</span>ต่อสาย SLAVE</a>
+        <a class="step-pill" href="#step-wiring-master"><span class="step-num">3</span>ต่อสาย MASTER</a>
+        <a class="step-pill" href="#step-flash"><span class="step-num">4</span>ลำดับแฟลช</a>
+        <a class="step-pill" href="#step-wifi"><span class="step-num">5</span>คุมผ่าน Wi-Fi</a>
+        <a class="step-pill" href="#step-fix"><span class="step-num">6</span>แก้ปัญหา</a>
+      </nav>
+    </section>
+
+    <!-- Step 1: BOM -->
+    <section id="step-parts" class="section" style="padding-top:8px;">
+      <div class="section-head">
+        <h2>1) เตรียมของก่อนเริ่ม</h2>
+        <p>ตอนต่อสาย ให้ถอดสาย USB ออกจากคอมพิวเตอร์ก่อนทุกครั้ง</p>
+      </div>
+
+      <div class="card card-amber">
+        <ol class="ordered-steps" style="margin-top:0;">
+          <li>บอร์ด <strong>ESP32-C3 Super Mini</strong> (Flash 4 MB) จำนวน 2 ตัว — ตัวหนึ่งเป็น <strong>MASTER</strong> (มีปุ่มกด) อีกตัวเป็น <strong>SLAVE</strong></li>
+          <li>จอกลม <strong>GC9A01</strong> ขนาด 240×240 จำนวน 2 จอ (จอละบอร์ด)</li>
+          <li>ปุ่มกด (Push Button) 1 ตัว สำหรับต่อกับบอร์ด MASTER</li>
+          <li>สายจัมเปอร์สำหรับต่อสาย และสาย <strong>USB-C ที่ส่งข้อมูลได้</strong> (สายชาร์จอย่างเดียวจะไม่เห็นบอร์ด)</li>
+          <li>คอมพิวเตอร์ที่เปิดด้วย <strong>Chrome หรือ Edge</strong> (Firefox, Safari และมือถือใช้แฟลชไม่ได้)</li>
+          <li>รูปภาพหรือ GIF ดวงตาของคุณเอง (ต้องเป็นรูปที่คุณมีสิทธิ์ใช้งาน)</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Step 2: Wiring SLAVE -->
+    <section id="step-wiring-slave" class="section">
+      <div class="section-head">
+        <h2>2) ต่อสายบอร์ด SLAVE (บอร์ดที่ไม่มีปุ่ม)</h2>
+        <p>ต่อครบ 8 เส้นตามตารางและรูปด้านล่าง เช็กให้แน่ใจว่า <code>VCC</code> ต่อกับ <strong>3V3</strong> ไม่ใช่ 5V</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-amber">
+          <h3>ตารางต่อขา SLAVE</h3>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table class="data-table">
+              <thead>
+                <tr><th>ขาบนจอ GC9A01</th><th>ขาบนบอร์ด ESP32-C3</th><th>สีสายในรูป</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>VCC</code></td><td><span class="pin-chip pwr">3V3</span></td><td><span class="wire-dot" style="background:#ef4444"></span>แดง</td></tr>
+                <tr><td><code>GND</code></td><td><span class="pin-chip gnd">GND</span></td><td><span class="wire-dot" style="background:#1f2937"></span>ดำ</td></tr>
+                <tr><td><code>SCL (SCK)</code></td><td><span class="pin-chip amber">GPIO 4</span></td><td><span class="wire-dot" style="background:#38bdf8"></span>ฟ้า</td></tr>
+                <tr><td><code>SDA (MOSI)</code></td><td><span class="pin-chip amber">GPIO 6</span></td><td><span class="wire-dot" style="background:#2563eb"></span>น้ำเงิน</td></tr>
+                <tr><td><code>CS</code></td><td><span class="pin-chip amber">GPIO 7</span></td><td><span class="wire-dot" style="background:#22c55e"></span>เขียว</td></tr>
+                <tr><td><code>DC</code></td><td><span class="pin-chip amber">GPIO 2</span></td><td><span class="wire-dot" style="background:#f97316"></span>ส้ม</td></tr>
+                <tr><td><code>RES (RST)</code></td><td><span class="pin-chip amber">GPIO 3</span></td><td><span class="wire-dot" style="background:#a855f7"></span>ม่วง</td></tr>
+                <tr><td><code>BLK (ถ้ามี)</code></td><td><span class="pin-chip pwr">3V3</span></td><td><span class="wire-dot" style="background:#ef4444"></span>แดง</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="color:var(--text-soft); font-size:13.5px; margin:12px 0 0;">
+            💡 <strong>หมายเหตุขา CS:</strong> บนจอที่มีป้าย CS สองจุด ให้ต่อสายสีเขียวที่ CS จุดที่สอง (ล่างสุดของสองจุด) หากจอหน้าตาต่างจากรูปให้ยึดป้ายบนจอจริงเป็นหลัก
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>รูปผังต่อสายจริง — บอร์ด SLAVE</h3>
+          <p style="color:var(--muted); font-size:14px; margin:0;">คลิกที่รูปเพื่อขยายเต็มจอ</p>
+          <figure class="zoom-figure" data-zoom data-caption="ผังต่อสายบอร์ด SLAVE (ESP32-C3 + GC9A01)">
+            <img src="assets/wiring-halloween-slave.jpg" alt="ผังต่อสายบอร์ด SLAVE (ESP32-C3 Super Mini กับจอกลม GC9A01)" loading="lazy">
+            <span class="zoom-hint">🔍 คลิกเพื่อขยาย</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Wiring MASTER -->
+    <section id="step-wiring-master" class="section">
+      <div class="section-head">
+        <h2>3) ต่อสายบอร์ด MASTER (บอร์ดที่มีปุ่มกด)</h2>
+        <p>ต่อจอเหมือน SLAVE ทุกประการ และเพิ่มปุ่มกด 1 ตัวที่ <code>GPIO 10</code> กับ <code>GND</code></p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-amber">
+          <h3>ส่วนที่เพิ่มจากบอร์ด SLAVE</h3>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table class="data-table">
+              <thead>
+                <tr><th>อุปกรณ์</th><th>ขาบนบอร์ด MASTER</th><th>หน้าที่</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>จอ GC9A01 (8 เส้น)</strong></td>
+                  <td>ต่อเหมือนตาราง SLAVE ทุกขา</td>
+                  <td>แสดงผลดวงตาหลัก</td>
+                </tr>
+                <tr>
+                  <td><strong>ปุ่มกด (ขาที่ 1)</strong></td>
+                  <td><span class="pin-chip amber">GPIO 10</span></td>
+                  <td>กดสั้นเพื่อเปลี่ยนรูปตาถัดไป</td>
+                </tr>
+                <tr>
+                  <td><strong>ปุ่มกด (ขาที่ 2)</strong></td>
+                  <td><span class="pin-chip gnd">GND</span></td>
+                  <td>ต่อลงกราวด์ร่วมกับบอร์ด</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="color:var(--text-soft); font-size:13.5px; margin:12px 0 0;">
+            💡 ถ้าไม่ต่อปุ่มกดก็ยังใช้งานได้ โดยควบคุมเปลี่ยนตาผ่าน Wi-Fi บนมือถือแทนครับ
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>รูปผังต่อสายจริง — บอร์ด MASTER</h3>
+          <p style="color:var(--muted); font-size:14px; margin:0;">คลิกที่รูปเพื่อขยายเต็มจอ</p>
+          <figure class="zoom-figure" data-zoom data-caption="ผังต่อสายบอร์ด MASTER (ESP32-C3 + GC9A01 + ปุ่มกด GPIO 10)">
+            <img src="assets/wiring-halloween-master.jpg" alt="ผังต่อสายบอร์ด MASTER (ESP32-C3 Super Mini กับจอกลม GC9A01 และปุ่มกด)" loading="lazy">
+            <span class="zoom-hint">🔍 คลิกเพื่อขยาย</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Flashing Order -->
+    <section id="step-flash" class="section">
+      <div class="section-head">
+        <h2>4) ลำดับขั้นตอนการแฟลชใน Eye Studio</h2>
+        <p>สำคัญมาก: ต้องแฟลช <strong>SLAVE ก่อน</strong> เพื่อให้เว็บอ่านเลข MAC ไปใส่ให้ MASTER อัตโนมัติ</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-amber">ขั้นที่ 1 • เตรียมรูปและตั้งค่า</span>
+          <h3>จัดเตรียมตาใน Eye Studio</h3>
+          <ol class="ordered-steps">
+            <li>เปิด <a href="https://bellbkt.github.io/Halloween-eyes-by-BellBKT/" target="_blank" rel="noopener">Eye Studio + Flasher ↗</a></li>
+            <li>ลากรูป/GIF มาวาง แล้วติ๊กเลือกรูปที่จะใส่ในบอร์ด</li>
+            <li>ปรับพฤติกรรมตา หมุนจอ (0/90/180/270) แยกกันสำหรับ MASTER และ SLAVE</li>
+          </ol>
+        </div>
+
+        <div class="card card-amber">
+          <span class="badge badge-amber">ขั้นที่ 2 • แฟลช SLAVE ก่อน</span>
+          <h3>เสียบเฉพาะบอร์ด SLAVE</h3>
+          <ol class="ordered-steps">
+            <li>ถอดบอร์ด MASTER ออก แล้วเสียบ USB เฉพาะ <strong>SLAVE</strong></li>
+            <li>กดปุ่ม <strong>"แฟลช SLAVE: โปรแกรม + รูป + ค่า"</strong> แล้วเลือกพอร์ต (USB / JTAG / Serial)</li>
+            <li>รอจนเสร็จ เว็บจะอ่านเลข MAC แบบ <code>AA:BB:CC:DD:EE:FF</code> ไปใส่ให้ MASTER อัตโนมัติ</li>
+          </ol>
+        </div>
+
+        <div class="card card-amber">
+          <span class="badge badge-amber">ขั้นที่ 3 • แฟลช MASTER</span>
+          <h3>สลับสายมาที่บอร์ด MASTER</h3>
+          <ol class="ordered-steps">
+            <li>ถอดสาย USB จาก SLAVE แล้วเสียบเข้าบอร์ด <strong>MASTER</strong></li>
+            <li>กดปุ่ม <strong>"แฟลช MASTER: โปรแกรม + รูป + ค่า"</strong> แล้วรอจนเสร็จ</li>
+            <li>ถ้าภายหลังอยากเปลี่ยนแค่รูปหรือค่า ให้ใช้ปุ่ม <strong>"อัปเดตเฉพาะรูปและค่า (เร็ว)"</strong> แทน</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 5: Wi-Fi Mobile Control -->
+    <section id="step-wifi" class="section">
+      <div class="section-head">
+        <h2>5) ควบคุมตาผ่านมือถือ (Wi-Fi) ไม่ต้องกดปุ่ม</h2>
+        <p>บอร์ด MASTER สร้างเครือข่าย Wi-Fi ของตัวเอง ไม่ต้องใช้อินเทอร์เน็ตและไม่รบกวนการซิงก์ ESP-NOW กับ SLAVE</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-amber">
+          <h3>ข้อมูล Wi-Fi ของบอร์ด MASTER</h3>
+          <div class="cred-box">
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">ชื่อ Wi-Fi (SSID)</span>
+                <span class="cred-val">PumpkinEyes</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="PumpkinEyes">คัดลอก</button>
+            </div>
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">รหัสผ่าน (Password)</span>
+                <span class="cred-val">pumpkin123</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="pumpkin123">คัดลอก</button>
+            </div>
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">หน้าเว็บควบคุม (ต้องพิมพ์ http://)</span>
+                <span class="cred-val">http://192.168.4.1</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy="http://192.168.4.1">คัดลอก</button>
+            </div>
+          </div>
+          <p class="warn-text" style="font-size:13.5px; margin:6px 0 0;">
+            ⚠️ ถ้ามือถือเตือน "ไม่มีอินเทอร์เน็ต" ให้เลือกอยู่กับเครือข่ายนี้ต่อ และ <strong>ปิดข้อมูลมือถือ (4G/5G) ชั่วคราว</strong> เพื่อให้เปิดหน้า <code>http://192.168.4.1</code> ได้
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>สิ่งที่ปรับได้ผ่าน Wi-Fi มือถือ vs ใน Eye Studio</h3>
+          <ul class="spec-list">
+            <li><strong>เปลี่ยนตาสด:</strong> กดเลือกรูปตาจากตารางรูปย่อ หรือกดลูกศรซ้าย-ขวา (สองจอเปลี่ยนพร้อมกันตอนกะพริบ) และกดปุ่ม <strong>"กะพริบ"</strong> ทันที</li>
+            <li><strong>สวิตช์เปิด-ปิดโหมด:</strong> สลับเปิด/ปิด <strong>"สุ่มเปลี่ยนตาอัตโนมัติ"</strong> และ <strong>"ตาซน (มองคนละทาง)"</strong></li>
+            <li><strong>แถบความเร็ว 5 อันแบบเรียลไทม์:</strong> ความเร็ว GIF, ความเร็วลูกตา, รอบมองไปรอบๆ (วินาที), รอบกะพริบ (วินาที) และรอบสุ่มเปลี่ยนตา (วินาที)</li>
+            <li><strong>ตั้งค่าถาวร (ทำใน Eye Studio บนคอม):</strong> อัปโหลด/ลบรูป GIF (สูงสุด 32 รูป), เลือก 5 โปรไฟล์สำเร็จรูป (<code>ปกติ / สงบ นิ่ง / ซนบ้า / หลอนช้าๆ / ระแวง ตื่นตัว</code>), หมุนจอ MASTER/SLAVE แยกกัน และสลับสี <code>BGR</code></li>
+          </ul>
+          <p style="color:var(--muted); font-size:13.5px; margin:0;">
+            * ค่าที่ปรับผ่าน Wi-Fi มือถือเป็นแบบ <strong>ชั่วคราว</strong> หากรีสตาร์ทบอร์ดจะกลับไปใช้ค่าที่ตั้งตอนแฟลช (การเพิ่ม/เปลี่ยนรูปต้องแฟลชผ่าน Eye Studio และปุ่มกดบน MASTER ยังใช้งานได้ปกติ)
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="card">
+          <span class="badge badge-amber">ตัวอย่างการใช้งาน 1</span>
+          <h3>คุมสดหน้างานปาร์ตี้ / ตกแต่งฮาโลวีน</h3>
+          <ol class="ordered-steps">
+            <li>จ่ายไฟจากพาวเวอร์แบงก์ให้ทั้ง MASTER และ SLAVE จนตาสองจอซิงก์กัน</li>
+            <li>เชื่อมมือถือเข้า Wi-Fi <code>PumpkinEyes</code> (ปิด 4G/5G ชั่วคราว) แล้วเข้า <code>http://192.168.4.1</code></li>
+            <li>กดเปลี่ยนตาโกรธ/ตาแมว หรือเปิดสวิตช์ <strong>"ตาซน"</strong> เพื่อแกล้งคนที่เดินผ่านได้ทันที</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-amber">ตัวอย่างการใช้งาน 2</span>
+          <h3>เลือกบุคลิกตาจาก 5 โปรไฟล์สำเร็จรูป</h3>
+          <ul class="spec-list" style="margin-bottom:0;">
+            <li><strong>ปกติ / สงบ นิ่ง:</strong> กะพริบและกลอกตาเป็นธรรมชาติ เหมาะตั้งโชว์ทั่วไป</li>
+            <li><strong>ซนบ้า:</strong> กลอกตาไว กะพริบรัว มีจังหวะตาเหล่/มองสวนทางบ่อย</li>
+            <li><strong>หลอนช้าๆ / ระแวง ตื่นตัว:</strong> เหมาะกับธีมสยองขวัญหรือหุ่นเฝ้าประตู</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-amber">ตัวอย่างการใช้งาน 3</span>
+          <h3>เปลี่ยนรูปตาหรือแก้ทิศจอภายหลังแบบไวๆ</h3>
+          <ol class="ordered-steps">
+            <li>เปิด <a href="https://bellbkt.github.io/Halloween-eyes-by-BellBKT/" target="_blank" rel="noopener">Eye Studio ↗</a> บนคอมพิวเตอร์</li>
+            <li>ลากรูป/GIF ใหม่ใส่ หรือปรับมุมหมุนจอ (0/90/180/270) / สลับ <code>BGR</code></li>
+            <li>กดปุ่ม <strong>"อัปเดตเฉพาะรูปและค่า (เร็ว)"</strong> ใช้เวลาไม่กี่วินาทีโดยไม่ต้องแฟลชโปรแกรมใหม่</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 6: Troubleshooting -->
+    <section id="step-fix" class="section">
+      <div class="section-head">
+        <h2>6) วิธีแก้ปัญหาเฉพาะของ Halloween Eyes</h2>
+        <p>กดที่หัวข้อเพื่อดูวิธีแก้ไข</p>
+      </div>
+
+      <div class="accordion-list">
+        <details class="acc">
+          <summary>ไม่เห็นพอร์ตในหน้าต่างเลือกพอร์ต</summary>
+          <div class="acc-body">
+            <p>เปลี่ยนสาย USB เป็นสายที่ส่งข้อมูลได้ หรือลองเปลี่ยนช่อง USB หากยังไม่เห็น ให้กดปุ่ม <code>BOOT</code> บนบอร์ดค้างไว้ → เสียบสาย USB เข้าคอมพิวเตอร์ → ปล่อยปุ่ม <code>BOOT</code> แล้วกดแฟลชใหม่</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>จอดำหลังแฟลช</summary>
+          <div class="acc-body">
+            <ul>
+              <li>หากแฟลชเฉพาะโปรแกรมจะจอดำเป็นปกติ ให้ใช้ปุ่ม <strong>"โปรแกรม + รูป + ค่า"</strong> และตรวจว่าติ๊กรูปไว้อย่างน้อย 1 รูป</li>
+              <li>หากแฟลชครบแล้วยังจอดำ ให้ตรวจสายตามตารางทีละเส้น โดยเฉพาะ <code>VCC (3V3)</code>, <code>GND</code>, <code>CS</code>, <code>DC</code> และ <code>RES</code></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>สีเพี้ยน (แดงกลายเป็นน้ำเงิน) หรือรูปกลับด้าน/เอียง</summary>
+          <div class="acc-body">
+            <p><strong>สีเพี้ยน:</strong> สลับตัวเลือก <code>BGR</code> ใน Eye Studio แล้วกด "อัปเดตเฉพาะรูปและค่า"</p>
+            <p><strong>รูปกลับด้าน/เอียง:</strong> เปลี่ยนค่า "หมุนจอ" (0/90/180/270) ของบอร์ดนั้น แล้วกด "อัปเดตเฉพาะรูปและค่า"</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>จอ SLAVE ไม่ขยับตาม MASTER</summary>
+          <div class="acc-body">
+            <p>เลข MAC ของ SLAVE ที่ใส่ใน MASTER อาจไม่ตรง ให้เสียบสายที่บอร์ด <strong>SLAVE</strong> แล้วกดปุ่ม <strong>"อ่าน MAC ของบอร์ดที่เสียบอยู่"</strong> ใน Eye Studio นำเลขที่ได้ใส่ในช่อง MAC แล้วแฟลช MASTER ใหม่</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="btn-row" style="margin-top:20px;">
+        <a class="btn btn-amber btn-sm" href="https://bellbkt.github.io/Halloween-eyes-by-BellBKT/" target="_blank" rel="noopener">เปิด Eye Studio + Flasher ↗</a>
+        <a class="btn btn-ghost btn-sm" href="troubleshoot.html">เปิดศูนย์แก้ปัญหารวมทั้งหมด →</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p style="margin:0;">ต้นฉบับ Halloween Pumpkin Eyes โดย <a href="https://github.com/BellBKT/Halloween-eyes-by-BellBKT" target="_blank" rel="noopener">BellBKT/Halloween-eyes-by-BellBKT</a> • ดัดแปลงจาก <a href="https://github.com/SMDVIBE/Halloween-Pumpkin-ESP32-Eyes" target="_blank" rel="noopener">SMDVIBE/Halloween-Pumpkin-ESP32-Eyes</a></p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

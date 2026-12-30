@@ -1,136 +1,360 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eyes Flasher</title>
-<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
-<style>
-  :root { --bg:#0b0d12; --card:#151a24; --line:#2a3243; --text:#e9eef7; --muted:#8f9ab0; --accent:#5ad1ff; --warn:#ffb454; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,"Noto Sans Thai",Tahoma,sans-serif; }
-  .w { max-width:760px; margin:0 auto; padding:20px 16px 40px; }
-  h1 { font-size:26px; margin:8px 0 4px; }
-  h2 { font-size:19px; margin:0 0 4px; }
-  h3 { font-size:15px; margin:16px 0 4px; }
-  .mut { color:var(--muted); font-size:14px; }
-  .grid { display:grid; gap:14px; grid-template-columns:1fr; margin:18px 0; }
-  @media (min-width:700px) { .grid { grid-template-columns:1fr 1fr; } }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; }
-  .tag { display:inline-block; font-size:12px; color:var(--accent); border:1px solid var(--accent); border-radius:99px; padding:1px 10px; margin-bottom:8px; align-self:flex-start; }
-  .spec { font-size:14px; color:var(--muted); margin:6px 0 10px; padding-left:18px; }
-  .opt { border-top:1px solid var(--line); padding-top:12px; margin-top:12px; }
-  .opt p { margin:2px 0 10px; font-size:14px; color:var(--muted); }
-  .warn { color:var(--warn); }
-  .spacer { flex:1; }
-  button, a.btn { font:inherit; background:var(--accent); color:#04202b; border:0; border-radius:10px; padding:10px 18px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-block; }
-  .credits { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:8px; font-size:14px; }
-  .credits ul { margin:6px 0 0; padding-left:20px; }
-  .credits a { color:var(--accent); }
-  .help { font-size:14px; color:var(--muted); margin-top:18px; }
-  code { background:#1b2230; padding:1px 6px; border-radius:6px; }
-  .gallery { margin:28px 0 8px; }
-  .gallery img { width:100%; height:auto; display:block; border-radius:12px; border:1px solid var(--line); }
-  .tiles { display:grid; gap:10px; grid-template-columns:repeat(4,1fr); margin-top:10px; }
-  .tiles.round { grid-template-columns:repeat(2,1fr); }
-  .tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px; text-align:center; font-size:13px; color:var(--muted); }
-  .tile svg { width:100%; display:block; margin-bottom:4px; }
-  .s { stroke:#5ad1ff; stroke-width:6; fill:none; stroke-linecap:round; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eyes Flasher — ศูนย์รวมแฟลชและคู่มือจอตาอัจฉริยะ ESP32</title>
+  <meta name="description" content="เว็บแฟลชเฟิร์มแวร์และคู่มือต่อสายฉบับสมบูรณ์สำหรับ Dasai Eyes (ESP32-S3) และ Halloween Pumpkin Eyes (ESP32-C3 x2) ใช้งานง่ายผ่านเบราว์เซอร์">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 </head>
 <body>
-<div class="w">
-  <h1>Eyes Flasher</h1>
-  <p class="mut">เลือกโปรเจกต์ที่จะแฟลชลงบอร์ด ใช้ Chrome หรือ Edge บนคอมพิวเตอร์ และต้องเปิดผ่าน HTTPS เท่านั้น</p>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="8" cy="12" r="3.2" stroke="#22d3ee" stroke-width="2"/>
+            <circle cx="16" cy="12" r="3.2" stroke="#ff7a1a" stroke-width="2"/>
+          </svg>
+        </span>
+        <span>EYES FLASHER</span>
+      </a>
 
-  <div class="grid">
-    <!-- Dasai -->
-    <div class="card">
-      <span class="tag">ESP32-S3</span>
-      <h2>Dasai Eyes</h2>
-      <ul class="spec">
-        <li>บอร์ด ESP32-S3 (เสียบสาย USB-C ช่องที่ใช้แฟลช)</li>
-        <li>GIF ตา 42 แบบ + เสียง</li>
-      </ul>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
 
-      <div class="opt">
-        <b>A) เฟิร์มแวร์อย่างเดียว</b>
-        <p>ไม่แตะ GIF และเสียงที่อยู่ในบอร์ด</p>
-        <esp-web-install-button manifest="manifest-dasai-fw.json">
-          <button slot="activate">ติดตั้งเฟิร์มแวร์</button>
-          <span slot="unsupported" class="warn">เบราว์เซอร์ไม่รองรับ ใช้ Chrome/Edge บนคอมพิวเตอร์</span>
-          <span slot="not-allowed" class="warn">ต้องเปิดผ่าน HTTPS หรือ localhost</span>
-        </esp-web-install-button>
+      <nav id="nav-links" class="nav-links" aria-label="เมนูหลัก">
+        <a class="active" href="index.html">หน้าแรก</a>
+        <a href="dasai.html">Dasai Eyes (S3)</a>
+        <a href="halloween.html">Halloween Eyes (C3)</a>
+        <a href="troubleshoot.html">แก้ปัญหา &amp; FAQ</a>
+      </nav>
+
+      <div id="browser-status" class="status-pill" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="status-text">กำลังตรวจสอบเบราว์เซอร์...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="compat-banner" class="compat-banner" hidden role="status">
+      <span aria-hidden="true">⚠️</span>
+      <span class="compat-msg"></span>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">WEB SERIAL FLASHER • ไม่ต้องลงโปรแกรม</span>
+          <h1>แฟลชจอตาอัจฉริยะ ESP32<br>จบครบในเว็บเดียว</h1>
+          <p class="lead">
+            รวมโปรเจกต์ <strong>Dasai Eyes</strong> และ <strong>Halloween Pumpkin Eyes</strong> พร้อมคู่มือเตรียมอุปกรณ์ ผังต่อสายละเอียด วิธีคุมผ่าน Wi-Fi มือถือ และศูนย์แก้ปัญหาสำหรับทุกคน
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-cyan" href="#flasher">เริ่มแฟลชลงบอร์ด ↓</a>
+            <a class="btn btn-ghost" href="#compare">เทียบ 2 โปรเจกต์</a>
+          </div>
+        </div>
+
+        <div class="stage-card" aria-label="ภาพจำลองจอแสดงผลทั้งสองโปรเจกต์">
+          <div class="stage-displays">
+            <!-- Dasai Square ST7789 -->
+            <div class="oled-frame" title="Dasai Eyes — ST7789 240×240">
+              <svg width="112" height="112" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+                <g class="eye-blink">
+                  <g class="eye-look">
+                    <ellipse cx="36" cy="52" rx="14" ry="20" stroke="#22d3ee" stroke-width="4" fill="rgba(34,211,238,0.12)"/>
+                    <circle cx="40" cy="46" r="4.5" fill="#e0faff"/>
+                    <ellipse cx="76" cy="52" rx="14" ry="20" stroke="#22d3ee" stroke-width="4" fill="rgba(34,211,238,0.12)"/>
+                    <circle cx="80" cy="46" r="4.5" fill="#e0faff"/>
+                  </g>
+                </g>
+                <path d="M48 80 Q56 87 64 80" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Halloween Dual Round GC9A01 -->
+            <div class="round-pair" title="Halloween Eyes — Dual GC9A01 240×240">
+              <div class="round-frame">
+                <svg width="74" height="74" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <g class="eye-blink">
+                    <path d="M12 28 L66 42 L56 58 L20 52 Z" fill="#ff7a1a"/>
+                    <circle cx="42" cy="46" r="5" fill="#fff2b2" class="eye-look"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="round-frame">
+                <svg width="74" height="74" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <g class="eye-blink">
+                    <path d="M68 28 L14 42 L24 58 L60 52 Z" fill="#ff7a1a"/>
+                    <circle cx="38" cy="46" r="5" fill="#fff2b2" class="eye-look"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="stage-caption">
+            <span>ST7789 240×240 + I2S Audio</span>
+            <span>GC9A01 ×2 + ESP-NOW Sync</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section id="compare" class="section">
+      <div class="section-head">
+        <h2>2 โปรเจกต์นี้ต่างกันยังไง? เลือกให้ตรงกับบอร์ดที่มี</h2>
+        <p>ดูตารางสรุปด้านล่างเพื่อเลือกโปรเจกต์ที่เหมาะกับอุปกรณ์และการใช้งานของคุณ</p>
       </div>
 
-      <div class="opt">
-        <b>B) ติดตั้งทั้งหมด (เฟิร์มแวร์ + GIF 42 แบบ)</b>
-        <p class="warn">ลบ GIF ที่คุณเพิ่มเองทั้งหมด ไฟล์ประมาณ 30 MB ใช้เวลานาน</p>
-        <esp-web-install-button manifest="manifest-dasai-full.json">
-          <button slot="activate">ติดตั้งทั้งหมด</button>
-          <span slot="unsupported" class="warn">เบราว์เซอร์ไม่รองรับ ใช้ Chrome/Edge บนคอมพิวเตอร์</span>
-          <span slot="not-allowed" class="warn">ต้องเปิดผ่าน HTTPS หรือ localhost</span>
-        </esp-web-install-button>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>คุณสมบัติ</th>
+              <th>Dasai Eyes <span class="pin-chip">ESP32-S3</span></th>
+              <th>Halloween Pumpkin Eyes <span class="pin-chip amber">ESP32-C3 ×2</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>บอร์ดที่ใช้</strong></td>
+              <td>DIYMORE ESP32-S3-N16R8 MINI (Flash 16 MB, PSRAM 8 MB) 1 ตัว</td>
+              <td>ESP32-C3 Super Mini (Flash 4 MB) 2 ตัว (MASTER + SLAVE)</td>
+            </tr>
+            <tr>
+              <td><strong>หน้าจอ</strong></td>
+              <td>จอเหลี่ยม ST7789 1.3" (240×240) 1 จอ (รุ่นไม่มีขา CS)</td>
+              <td>จอกลม GC9A01 (240×240) 2 จอ ซิงก์ไร้สายผ่าน ESP-NOW</td>
+            </tr>
+            <tr>
+              <td><strong>ระบบเสียง</strong></td>
+              <td>มีเสียง (แอมป์ MAX98357A I2S + ลำโพง 3W)</td>
+              <td>ไม่มีเสียง (เน้นแสดงผลตาคู่ซิงก์พร้อมกัน)</td>
+            </tr>
+            <tr>
+              <td><strong>รูป / GIF ดวงตา</strong></td>
+              <td>มีชุดเริ่มต้น 42 แบบ + เสียง และเพิ่มเองได้ผ่านหน้าเว็บ Wi-Fi</td>
+              <td>อัปโหลดรูป/GIF เองผ่านหน้า Eye Studio + ปรับพฤติกรรมตาได้ละเอียด</td>
+            </tr>
+            <tr>
+              <td><strong>การควบคุมหลังแฟลช</strong></td>
+              <td>เชื่อม Wi-Fi <code>DasaiEyes</code> → <code>http://192.168.4.1</code></td>
+              <td>กดปุ่มบน MASTER หรือเชื่อม Wi-Fi <code>PumpkinEyes</code> → <code>http://192.168.4.1</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row" style="margin-top:20px;">
+        <a class="btn btn-ghost btn-sm" href="#wifi-guide">ดูคู่มือปรับแต่งผ่าน Wi-Fi หลังแฟลช ↓</a>
+      </div>
+    </section>
+
+    <!-- Wi-Fi Customization & Usage Examples -->
+    <section id="wifi-guide" class="section">
+      <div class="section-head">
+        <h2>หลังแฟลชเสร็จ ตั้งค่าผ่าน Wi-Fi &amp; ปรับแต่งอะไรได้บ้าง?</h2>
+        <p>ทั้งสองโปรเจกต์สร้าง Wi-Fi ของตัวเองเพื่อควบคุมจากมือถือได้โดยไม่ต้องใช้อินเทอร์เน็ต แต่ขอบเขตการปรับแต่งต่างกันดังนี้</p>
       </div>
 
-      <p class="mut" style="margin-top:14px">หลังติดตั้งกด RST หนึ่งครั้ง จะมี WiFi <code>DasaiEyes</code> รหัส <code>dasai1234</code> เข้าที่ <code>http://192.168.4.1</code></p>
-    </div>
+      <div class="grid-2">
+        <article class="card card-cyan">
+          <span class="badge badge-cyan">Dasai Eyes • บันทึกถาวรลงบอร์ด</span>
+          <h3>Wi-Fi: <code>DasaiEyes</code> → <code>http://192.168.4.1</code></h3>
+          <p style="color:var(--text-soft); font-size:14.5px; margin:0 0 10px;">
+            แฟลชครั้งเดียวจบ หลังจากนั้นปรับแต่งแทบทุกอย่างผ่านมือถือได้เลยและ <strong>จำค่าถาวร</strong> แม้ปิดเปิดไฟใหม่:
+          </p>
+          <ul class="spec-list">
+            <li>หมุนหน้าจอ <code>0° / 90° / 180° / 270°</code> และปรับความดังลำโพง <code>0–100%</code></li>
+            <li>ตั้งช่วงเวลาสลับแต่ละตาได้ตั้งแต่ <code>3–300 วินาที</code> + กดข้ามตา / รีสตาร์ทบอร์ด</li>
+            <li><strong>อัปโหลด GIF ใหม่ (240×240) และไฟล์เสียงเองผ่าน Wi-Fi ได้เลย</strong> ไม่ต้องเสียบสายคอม</li>
+            <li>เปิด-ปิดตาทีละแบบ เปลี่ยนชื่อ เปลี่ยนเสียง และดูพื้นที่เก็บไฟล์คงเหลือ</li>
+          </ul>
+          <div class="flash-option" style="margin-top:auto;">
+            <strong>💡 ตัวอย่างการใช้งานจริง:</strong>
+            <p style="margin:6px 0 0;">ติดบอร์ดไว้หน้ารถหรือโต๊ะคอม หากอยากเพิ่ม "ตาแมว" พร้อมเสียงร้อง แค่ต่อ Wi-Fi <code>DasaiEyes</code> จากมือถือ อัปโหลด GIF + ไฟล์เสียง MP3 แล้วกดเปิดใช้งานได้ทันที</p>
+          </div>
+        </article>
 
-    <!-- Halloween -->
-    <div class="card">
-      <span class="tag">ESP32-C3 x2</span>
-      <h2>Halloween Pumpkin Eyes</h2>
-      <ul class="spec">
-        <li>ESP32-C3 Super Mini 2 ตัว (MASTER + SLAVE), flash 4 MB</li>
-        <li>จอกลม GC9A01 240x240 2 จอ ซิงก์กันผ่าน ESP-NOW</li>
-        <li>เลือกรูป/GIF เอง ตั้งค่าตาและการหมุนจอได้</li>
+        <article class="card card-amber">
+          <span class="badge badge-amber">Halloween Eyes • คุมสดผ่าน Wi-Fi + ตั้งถาวรใน Eye Studio</span>
+          <h3>Wi-Fi: <code>PumpkinEyes</code> → <code>http://192.168.4.1</code></h3>
+          <p style="color:var(--text-soft); font-size:14.5px; margin:0 0 10px;">
+            แบ่งการปรับแต่งเป็น 2 ระดับ เพื่อความยืดหยุ่นทั้งตอนตั้งค่าและตอนโชว์หน้างาน:
+          </p>
+          <ul class="spec-list">
+            <li><strong>คุมสดผ่าน Wi-Fi มือถือ (ชั่วคราว):</strong> กดเปลี่ยนตาจากตารางรูปย่อ, สั่งกะพริบทันที, เปิด-ปิดโหมดสุ่มและตาซน, เลื่อนแถบความเร็วสด 5 อัน (GIF / ลูกตา / มองรอบๆ / กะพริบ / สุ่มตา)</li>
+            <li><strong>ตั้งค่าถาวรใน Eye Studio (บนคอม):</strong> อัปโหลดรูป/GIF สูงสุด 32 รูป, เลือก 5 โปรไฟล์สำเร็จรูป (<code>ปกติ / สงบ นิ่ง / ซนบ้า / หลอนช้าๆ / ระแวง ตื่นตัว</code>), หมุนจอแยก MASTER/SLAVE และแก้สี <code>BGR</code></li>
+          </ul>
+          <div class="flash-option" style="margin-top:auto;">
+            <strong>💡 ตัวอย่างการใช้งานจริง:</strong>
+            <p style="margin:6px 0 0;">นำไปติดในฟักทอง หมวก หรือหุ่นตั้งโชว์ แล้วใช้มือถือต่อ Wi-Fi <code>PumpkinEyes</code> กดเปลี่ยนสีหน้าตาหรือเปิดโหมด "ตาซน" แกล้งคนที่เดินผ่านได้แบบเรียลไทม์</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Main Flasher Workspace -->
+    <section id="flasher" class="section">
+      <div class="section-head">
+        <h2>เลือกโปรเจกต์ที่จะแฟลช</h2>
+        <p>เสียบสาย USB-C ชนิดส่งข้อมูลได้เข้ากับคอมพิวเตอร์ แล้วเลือกโปรเจกต์ที่ต้องการ (ใช้ Chrome หรือ Edge)</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Dasai Card -->
+        <article class="card card-cyan">
+          <span class="badge badge-cyan">ESP32-S3 • จอ ST7789 + เสียง</span>
+          <h2>Dasai Eyes</h2>
+          <ul class="spec-list">
+            <li>แฟลชตรงจากหน้านี้ผ่าน ESP Web Tools ไม่ต้องลงโปรแกรม</li>
+            <li>มี GIF ดวงตาในตัว 42 แบบ พร้อมเสียงและหน้าเว็บคุมผ่าน Wi-Fi</li>
+            <li>หลังแฟลชกด <code>RST</code> 1 ครั้ง แล้วเชื่อม Wi-Fi <code>DasaiEyes</code></li>
+          </ul>
+
+          <div class="flash-option">
+            <div class="flash-option-head">
+              <strong>A) เฟิร์มแวร์อย่างเดียว</strong>
+              <span class="badge badge-muted" style="margin:0">~16 MB</span>
+            </div>
+            <p>อัปเดตเฉพาะโปรแกรม ไม่ลบ GIF และเสียงที่คุณเพิ่มไว้ในบอร์ด</p>
+            <esp-web-install-button manifest="manifest-dasai-fw.json">
+              <button slot="activate" class="btn btn-cyan btn-sm">ติดตั้งเฟิร์มแวร์</button>
+              <span slot="unsupported" class="warn-text" style="font-size:13.5px">เบราว์เซอร์ไม่รองรับ กรุณาใช้ Chrome หรือ Edge บนคอมพิวเตอร์</span>
+              <span slot="not-allowed" class="warn-text" style="font-size:13.5px">ต้องเปิดผ่าน HTTPS หรือ localhost เท่านั้น</span>
+            </esp-web-install-button>
+          </div>
+
+          <div class="flash-option">
+            <div class="flash-option-head">
+              <strong>B) ติดตั้งทั้งหมด (เฟิร์มแวร์ + GIF 42 แบบ)</strong>
+              <span class="badge badge-muted" style="margin:0">~29 MB</span>
+            </div>
+            <p class="warn-text">⚠️ ลบ GIF ที่คุณเพิ่มเองทั้งหมด และใช้เวลานานกว่าแบบ A ห้ามถอดสายระหว่างแฟลช</p>
+            <esp-web-install-button manifest="manifest-dasai-full.json">
+              <button slot="activate" class="btn btn-ghost btn-sm">ติดตั้งทั้งหมด (Full)</button>
+              <span slot="unsupported" class="warn-text" style="font-size:13.5px">เบราว์เซอร์ไม่รองรับ กรุณาใช้ Chrome หรือ Edge บนคอมพิวเตอร์</span>
+              <span slot="not-allowed" class="warn-text" style="font-size:13.5px">ต้องเปิดผ่าน HTTPS หรือ localhost เท่านั้น</span>
+            </esp-web-install-button>
+          </div>
+
+          <div class="btn-row" style="margin-top:16px">
+            <a class="btn btn-ghost btn-sm" href="dasai.html">เปิดหน้า Dasai + คู่มือต่อสายละเอียด →</a>
+          </div>
+        </article>
+
+        <!-- Halloween Card -->
+        <article class="card card-amber">
+          <span class="badge badge-amber">ESP32-C3 ×2 • จอกลม GC9A01 คู่</span>
+          <h2>Halloween Pumpkin Eyes</h2>
+          <ul class="spec-list">
+            <li>ใช้บอร์ด ESP32-C3 Super Mini 2 ตัว (MASTER + SLAVE) ซิงก์กันไร้สายผ่าน ESP-NOW</li>
+            <li>ปรับแต่งรูป/GIF พรีวิว 2 จอ หมุนจอ และตั้งค่าตาซนได้ในหน้า Eye Studio</li>
+            <li>แฟลช <strong>SLAVE ก่อน</strong> เพื่ออ่านเลข MAC อัตโนมัติ แล้วค่อยแฟลช <strong>MASTER</strong></li>
+          </ul>
+
+          <div class="flash-option">
+            <div class="flash-option-head">
+              <strong>Eye Studio + Web Flasher (esptool-js)</strong>
+              <span class="badge badge-muted" style="margin:0">เปิดหน้าต่างใหม่</span>
+            </div>
+            <p>โปรเจกต์นี้มีเครื่องมือปรับแต่งดวงตาและแฟลชเฉพาะตัว การแฟลชจะเขียนทับข้อมูลทั้งหมดในบอร์ด</p>
+            <a class="btn btn-amber" href="https://bellbkt.github.io/Halloween-eyes-by-BellBKT/" target="_blank" rel="noopener">เปิด Eye Studio + Flasher ↗</a>
+          </div>
+
+          <div class="spacer"></div>
+
+          <div class="btn-row" style="margin-top:16px">
+            <a class="btn btn-ghost btn-sm" href="halloween.html">เปิดหน้า Halloween + ผังต่อสาย SLAVE/MASTER →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quick Manual Entry Cards -->
+    <section class="section">
+      <div class="section-head">
+        <h2>คู่มือฉบับเต็ม &amp; ศูนย์แก้ปัญหา</h2>
+        <p>แยกหน้าคู่มือให้ดูง่าย ครบตั้งแต่รายการซื้อของ ผังต่อสายจริง วิธีคุมผ่าน Wi-Fi จนถึงวิธีแก้ปัญหา</p>
+      </div>
+
+      <div class="grid-3">
+        <a class="card card-cyan" href="dasai.html" style="text-decoration:none; color:inherit;">
+          <span class="badge badge-cyan">คู่มือที่ 1</span>
+          <h3>คู่มือ Dasai Eyes (ESP32-S3)</h3>
+          <p style="color:var(--text-soft); font-size:14.5px; margin:0 0 12px;">
+            ตารางต่อขา ST7789 + แอมป์เสียง MAX98357A, ขาที่ห้ามใช้บน N16R8, ปุ่ม Copy รหัส Wi-Fi <code>DasaiEyes</code> และเช็กลิสต์หลังต่อ
+          </p>
+          <span style="color:var(--cyan); font-weight:600; font-size:14px;">อ่านคู่มือ Dasai →</span>
+        </a>
+
+        <a class="card card-amber" href="halloween.html" style="text-decoration:none; color:inherit;">
+          <span class="badge badge-amber">คู่มือที่ 2</span>
+          <h3>คู่มือ Halloween Eyes (ESP32-C3)</h3>
+          <p style="color:var(--text-soft); font-size:14.5px; margin:0 0 12px;">
+            รูปผังต่อสายจริง SLAVE/MASTER แบบซูมได้, ตารางสีสายไฟ, ลำดับแฟลชอ่าน MAC และวิธีคุมผ่าน Wi-Fi <code>PumpkinEyes</code>
+          </p>
+          <span style="color:var(--amber); font-weight:600; font-size:14px;">อ่านคู่มือ Halloween →</span>
+        </a>
+
+        <a class="card" href="troubleshoot.html" style="text-decoration:none; color:inherit;">
+          <span class="badge badge-muted">แก้ปัญหา</span>
+          <h3>ศูนย์แก้ปัญหา &amp; วิธีเข้า Bootloader</h3>
+          <p style="color:var(--text-soft); font-size:14.5px; margin:0 0 12px;">
+            ตัวเช็กความพร้อมเครื่อง, วิธีแก้เชื่อมต่อไม่ได้, จอดำ, สีเพี้ยนแดง-น้ำเงิน, ไม่มีเสียง หรือ SLAVE ไม่ตาม MASTER
+          </p>
+          <span style="color:var(--text); font-weight:600; font-size:14px;">เปิดศูนย์แก้ปัญหา →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Visual Preview Gallery -->
+    <section id="gallery" class="section">
+      <div class="section-head">
+        <h2>ตัวอย่างหน้าตาหลังแฟลช</h2>
+        <p>คลิกที่ภาพเพื่อขยายเต็มจอ รูปลักษณ์จริงขึ้นกับ GIF/รูปที่เลือกและการตั้งค่าเฟิร์มแวร์</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>ภาพรวมสีหน้าของทั้ง 2 โปรเจกต์</h3>
+          <p style="color:var(--muted); font-size:14px; margin:0;">ซ้าย: Dasai Eye Lab (ST7789) • ขวา: Halloween Eyes (GC9A01 ×2)</p>
+          <figure class="zoom-figure" data-zoom data-caption="ตัวอย่างสีหน้าของ Dasai Eye Lab และ Halloween Eyes">
+            <img src="preview-overview.png" alt="ตัวอย่างสีหน้าของ Dasai Eye Lab (ESP32-S3 + ST7789) และ Halloween Eyes (ESP32-C3 x2 + GC9A01)" loading="lazy">
+            <span class="zoom-hint">🔍 คลิกเพื่อขยาย</span>
+          </figure>
+        </div>
+
+        <div class="card">
+          <h3>สิ่งที่ได้หลังแฟลชเสร็จ</h3>
+          <p style="color:var(--muted); font-size:14px; margin:0;">เปรียบเทียบการทำงานและหน้าจอแสดงผลหลังติดตั้งเฟิร์มแวร์</p>
+          <figure class="zoom-figure" data-zoom data-caption="ภาพจำลองหน้าจอหลังแฟลช Dasai Eye Lab และ Halloween Eyes">
+            <img src="preview-after-flash.png" alt="ภาพจำลองหน้าจอหลังแฟลช Dasai Eye Lab และ Halloween Eyes" loading="lazy">
+            <span class="zoom-hint">🔍 คลิกเพื่อขยาย</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer & Credits -->
+    <footer class="footer">
+      <strong style="color:var(--text)">เครดิตและแหล่งที่มา</strong>
+      <ul>
+        <li><strong>Dasai Eyes</strong> — เฟิร์มแวร์ ชุด GIF และหน้าติดตั้งต้นฉบับโดย BellBKT: <a href="https://github.com/BellBKT/Dasai-Eye-Lab" target="_blank" rel="noopener">BellBKT/Dasai-Eye-Lab</a></li>
+        <li><strong>Halloween Pumpkin Eyes</strong> — Eye Studio + Flasher โดย BellBKT: <a href="https://github.com/BellBKT/Halloween-eyes-by-BellBKT" target="_blank" rel="noopener">BellBKT/Halloween-eyes-by-BellBKT</a></li>
+        <li>เฟิร์มแวร์ Halloween ดัดแปลงจาก <a href="https://github.com/SMDVIBE/Halloween-Pumpkin-ESP32-Eyes" target="_blank" rel="noopener">SMDVIBE/Halloween-Pumpkin-ESP32-Eyes</a> และใช้ไลบรารี GFX Library for Arduino</li>
+        <li>ตัวแฟลชบนเว็บ: <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener">ESP Web Tools</a> (ESPHome)</li>
       </ul>
-      <p class="mut">โปรเจกต์นี้มีหน้า Eye Studio + Flasher ของตัวเอง (ใช้ esptool-js) จึงเปิดไปที่หน้านั้นแทน การแฟลชจะเขียนทับข้อมูลทั้งหมดในบอร์ด</p>
-      <div class="spacer"></div>
-      <a class="btn" href="https://bellbkt.github.io/Halloween-eyes-by-BellBKT/" target="_blank" rel="noopener">เปิด Eye Studio + Flasher ↗</a>
-    </div>
-  </div>
+      <p style="margin:0;">หน้านี้เป็นทางเข้ารวมและคู่มือใช้งาน ไฟล์เฟิร์มแวร์ทั้งหมดเป็นของเจ้าของต้นฉบับข้างต้น โปรดตรวจไลเซนส์ของแต่ละโปรเจกต์ก่อนเผยแพร่ต่อ</p>
+    </footer>
+  </main>
 
-  <section class="gallery">
-    <h2>ตัวอย่างที่แฟลชได้</h2>
-    <p class="mut">ภาพประกอบเพื่อให้เห็นภาพรวม รูปลักษณ์จริงขึ้นกับ GIF/ภาพที่ใช้และการตั้งค่าเฟิร์มแวร์</p>
-    <img src="preview-overview.png" alt="ตัวอย่างสีหน้าของ Dasai Eye Lab (ESP32-S3 + ST7789) และ Halloween Eyes (ESP32-C3 x2 + GC9A01)" loading="lazy">
-
-    <h3>หลังแฟลชจะได้อะไร</h3>
-    <img src="preview-after-flash.png" alt="ภาพจำลองหน้าจอหลังแฟลช Dasai Eye Lab และ Halloween Eyes" loading="lazy">
-
-    <h3>ไอเดียเพิ่มเติม</h3>
-    <p class="mut">ภาพวาดประกอบแนวคิดที่ผมออกแบบเพิ่ม <b class="warn">ไม่ได้อยู่ในเฟิร์มแวร์ที่แฟลชได้ในหน้านี้</b> ใช้เป็นแรงบันดาลใจสำหรับ GIF/ภาพที่คุณจะเพิ่มเอง</p>
-
-    <div class="tiles">
-      <div class="tile"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="8" fill="#05080f"/><path class="s" d="M20 52 Q32 36 44 52 M56 52 Q68 36 80 52"/><path class="s" d="M42 70 Q50 78 58 70"/></svg>ยิ้ม</div>
-      <div class="tile"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="8" fill="#05080f"/><path class="s" d="M20 54 Q32 64 44 54 M56 54 Q68 64 80 54"/><text x="72" y="30" fill="#5ad1ff" font-size="16" font-weight="700" font-family="sans-serif">Zz</text></svg>ง่วง</div>
-      <div class="tile"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="8" fill="#05080f"/><g fill="#ff5fa8"><path d="M32 64 C16 52 20 36 32 44 C44 36 48 52 32 64Z"/><path transform="translate(36 0)" d="M32 64 C16 52 20 36 32 44 C44 36 48 52 32 64Z"/></g></svg>หัวใจ</div>
-      <div class="tile"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="8" fill="#05080f"/><g fill="#5ad1ff" opacity=".9"><rect x="12" y="38" width="34" height="22" rx="7"/><rect x="54" y="38" width="34" height="22" rx="7"/></g><path class="s" d="M46 46 H54 M38 76 Q50 86 62 76"/></svg>แว่นดำ</div>
-    </div>
-
-    <div class="tiles round" style="margin-top:10px">
-      <div class="tile"><svg viewBox="0 0 200 100"><g fill="#0a0604" stroke="#5a3a20" stroke-width="3"><circle cx="50" cy="50" r="46"/><circle cx="150" cy="50" r="46"/></g><g id="ang"><path d="M20 38 L80 54 L70 72 L26 64Z" fill="#ff7a1a"/><circle cx="52" cy="62" r="6" fill="#ffe27a"/></g><use href="#ang" transform="translate(200 0) scale(-1 1)"/></svg>โกรธ (ส้ม)</div>
-      <div class="tile"><svg viewBox="0 0 200 100"><g fill="#040a04" stroke="#2a5a20" stroke-width="3"><circle cx="50" cy="50" r="46"/><circle cx="150" cy="50" r="46"/></g><g fill="#7dff6a"><ellipse cx="50" cy="50" rx="28" ry="36"/><ellipse cx="150" cy="50" rx="28" ry="36"/></g><g fill="#031a00"><ellipse cx="50" cy="50" rx="5" ry="32"/><ellipse cx="150" cy="50" rx="5" ry="32"/></g></svg>ตาแมว</div>
-      <div class="tile"><svg viewBox="0 0 200 100"><g fill="#0a0404" stroke="#5a2020" stroke-width="3"><circle cx="50" cy="50" r="46"/><circle cx="150" cy="50" r="46"/></g><path d="M32 32 L68 68 M68 32 L32 68 M132 32 L168 68 M168 32 L132 68" stroke="#ff5f5f" stroke-width="8" stroke-linecap="round"/></svg>สลบ</div>
-      <div class="tile"><svg viewBox="0 0 200 100"><g fill="#05080f" stroke="#2a3243" stroke-width="3"><circle cx="50" cy="50" r="46"/><circle cx="150" cy="50" r="46"/></g><g fill="#f2f6ff"><circle cx="50" cy="50" r="30"/><circle cx="150" cy="50" r="30"/></g><g fill="#05080f"><circle cx="50" cy="50" r="11"/><circle cx="150" cy="50" r="11"/></g></svg>ตกใจ</div>
-    </div>
-  </section>
-
-  <div class="help">
-    <b>ถ้าเชื่อมต่อบอร์ดไม่ได้:</b> กดปุ่ม BOOT ค้างไว้ กดแล้วปล่อย RST หนึ่งครั้ง ปล่อย BOOT แล้วกดปุ่มติดตั้งใหม่และเลือกพอร์ตที่ขึ้นมา ใช้สาย USB ที่ส่งข้อมูลได้ และอย่าถอดสายระหว่างแฟลช
-  </div>
-
-  <div class="credits" style="margin-top:22px">
-    <b>เครดิต</b>
-    <ul>
-      <li><b>Dasai Eyes</b> — เฟิร์มแวร์ ชุด GIF และหน้าติดตั้งต้นฉบับโดย BellBKT: <a href="https://github.com/BellBKT/Dasai-Eye-Lab" target="_blank" rel="noopener">BellBKT/Dasai-Eye-Lab</a></li>
-      <li><b>Halloween Pumpkin Eyes</b> — Eye Studio + Flasher โดย BellBKT: <a href="https://github.com/BellBKT/Halloween-eyes-by-BellBKT" target="_blank" rel="noopener">BellBKT/Halloween-eyes-by-BellBKT</a></li>
-      <li>เฟิร์มแวร์ Halloween ดัดแปลงจาก <a href="https://github.com/SMDVIBE/Halloween-Pumpkin-ESP32-Eyes" target="_blank" rel="noopener">SMDVIBE/Halloween-Pumpkin-ESP32-Eyes</a> และใช้ไลบรารี GFX Library for Arduino</li>
-      <li>ตัวแฟลชบนเว็บ: <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener">ESP Web Tools</a> (ESPHome)</li>
-    </ul>
-    <p class="mut" style="margin:10px 0 0">หน้านี้เป็นเพียงทางเข้ารวม ไฟล์เฟิร์มแวร์ทั้งหมดเป็นของเจ้าของต้นฉบับข้างต้น โปรดตรวจไลเซนส์ของแต่ละโปรเจกต์ก่อนเผยแพร่ต่อ</p>
-  </div>
-</div>
+  <script src="app.js"></script>
 </body>
 </html>

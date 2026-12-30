@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ศูนย์แก้ปัญหา &amp; FAQ — Eyes Flasher</title>
+  <meta name="description" content="ตรวจความพร้อมเบราว์เซอร์ วิธีเข้าโหมด Bootloader และรวมวิธีแก้ปัญหาทั้งหมดของ Dasai Eyes และ Halloween Pumpkin Eyes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="8" cy="12" r="3.2" stroke="#22d3ee" stroke-width="2"/>
+            <circle cx="16" cy="12" r="3.2" stroke="#ff7a1a" stroke-width="2"/>
+          </svg>
+        </span>
+        <span>EYES FLASHER</span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+
+      <nav id="nav-links" class="nav-links" aria-label="เมนูหลัก">
+        <a href="index.html">หน้าแรก</a>
+        <a href="dasai.html">Dasai Eyes (S3)</a>
+        <a href="halloween.html">Halloween Eyes (C3)</a>
+        <a class="active" href="troubleshoot.html">แก้ปัญหา &amp; FAQ</a>
+      </nav>
+
+      <div id="browser-status" class="status-pill" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="status-text">กำลังตรวจสอบเบราว์เซอร์...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding-bottom:18px;">
+      <span class="eyebrow">DIAGNOSTICS &amp; TROUBLESHOOTING</span>
+      <h1>ศูนย์แก้ปัญหา &amp; เช็กความพร้อมเครื่อง</h1>
+      <p class="lead">
+        ติดปัญหาตอนแฟลช เชื่อมบอร์ดไม่ได้ จอดำ สีเพี้ยน ไม่มีเสียง หรือเข้า Wi-Fi ไม่ได้? ค้นหาคำตอบได้จากหน้านี้ทันที
+      </p>
+    </section>
+
+    <!-- Live Diagnostics + Bootloader Card -->
+    <section class="section" style="padding-top:8px;">
+      <div class="grid-2">
+        <div id="diag-panel" class="card card-cyan">
+          <h3>ผลการตรวจสอบอุปกรณ์ของคุณตอนนี้</h3>
+          <div class="cred-box">
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">Web Serial API</span>
+                <span id="diag-serial" class="cred-val">กำลังตรวจ...</span>
+              </div>
+            </div>
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">การเชื่อมต่อที่ปลอดภัย (HTTPS / Localhost)</span>
+                <span id="diag-https" class="cred-val">กำลังตรวจ...</span>
+              </div>
+            </div>
+            <div class="cred-row">
+              <div>
+                <span class="cred-label">ประเภทอุปกรณ์</span>
+                <span id="diag-device" class="cred-val">กำลังตรวจ...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-amber">
+          <h3>วิธีบังคับเข้าโหมด Bootloader (เมื่อเชื่อมต่อไม่ติด)</h3>
+          <p style="color:var(--text-soft); font-size:14.5px; margin:0 0 10px;">
+            ใช้ได้ทั้ง <strong>ESP32-S3</strong> และ <strong>ESP32-C3 Super Mini</strong> เมื่อคอมพิวเตอร์ไม่เห็นพอร์ตหรือแฟลชไม่เข้า:
+          </p>
+          <ol class="ordered-steps">
+            <li>กดปุ่ม <code>BOOT</code> บนบอร์ดค้างไว้</li>
+            <li>ขณะที่ยังกด <code>BOOT</code> ค้าง ให้กดแล้วปล่อยปุ่ม <code>RST</code> 1 ครั้ง (หรือเสียบสาย USB-C เข้าคอมพิวเตอร์)</li>
+            <li>ปล่อยปุ่ม <code>BOOT</code> แล้วกดปุ่มแฟลชในเว็บใหม่อีกครั้ง</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Searchable & Filterable FAQ -->
+    <section class="section">
+      <div class="section-head">
+        <h2>ค้นหาวิธีแก้ปัญหาทั้งหมด</h2>
+        <p>พิมพ์คำค้นหา (เช่น <code>จอดำ</code>, <code>สีเพี้ยน</code>, <code>WiFi</code>, <code>เสียง</code>, <code>MAC</code>) หรือเลือกหมวดหมู่</p>
+      </div>
+
+      <input id="faq-search" class="search-input" type="search" placeholder="พิมพ์อาการที่พบเพื่อค้นหา..." aria-label="ค้นหาอาการที่พบ">
+
+      <div class="filter-bar" role="group" aria-label="กรองตามหมวดหมู่">
+        <button type="button" class="filter-chip active" data-filter="all">ทั้งหมด</button>
+        <button type="button" class="filter-chip" data-filter="usb">เชื่อมต่อ &amp; USB</button>
+        <button type="button" class="filter-chip" data-filter="display">หน้าจอ &amp; สี</button>
+        <button type="button" class="filter-chip" data-filter="wifi">Wi-Fi &amp; เสียง</button>
+        <button type="button" class="filter-chip" data-filter="sync">ซิงก์ ESP-NOW</button>
+      </div>
+
+      <div class="accordion-list">
+        <details class="acc" data-category="usb">
+          <summary>เสียบสาย USB แล้วไม่ขึ้นพอร์ตในหน้าต่างเลือกพอร์ต</summary>
+          <div class="acc-body">
+            <ul>
+              <li>เปลี่ยนสาย USB-C เป็น <strong>สายที่ส่งข้อมูลได้</strong> (สายชาร์จมือถือราคาถูกหลายเส้นไม่มีสายรับ-ส่งข้อมูล)</li>
+              <li>ลองเปลี่ยนช่อง USB บนคอมพิวเตอร์ และเสียบตรงเข้าเครื่องแทนการใช้ USB Hub</li>
+              <li>ทำตามขั้นตอน <strong>เข้าโหมด Bootloader</strong> ด้านบน (กด <code>BOOT</code> ค้าง → กดปล่อย <code>RST</code> → ปล่อย <code>BOOT</code>)</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acc" data-category="usb">
+          <summary>ปุ่มแฟลชไม่ทำงาน หรือไม่ขึ้นหน้าต่างเลือกพอร์ต</summary>
+          <div class="acc-body">
+            <p>ต้องเปิดเว็บด้วย <strong>Google Chrome หรือ Microsoft Edge บนคอมพิวเตอร์</strong> และเปิดผ่านลิงก์ <code>https://</code> (เช่น GitHub Pages) เท่านั้น เบราว์เซอร์ Safari, Firefox และเบราว์เซอร์บนมือถือไม่รองรับ Web Serial API</p>
+          </div>
+        </details>
+
+        <details class="acc" data-category="display">
+          <summary>[Dasai] จอดำ แต่ไฟพื้นหลังจอสว่าง</summary>
+          <div class="acc-body">
+            <p>ตรวจสอบสาย <code>RES (IO8)</code>, <code>DC (IO9)</code>, <code>SCL (IO12)</code> และ <code>SDA (IO11)</code> ว่าเสียบตรงขาและไม่หลวม รวมถึงตรวจว่า <code>VCC</code> ต่อกับ <code>3V3</code> และ <code>GND</code> ต่อถึงกันครบทุกชิ้น</p>
+          </div>
+        </details>
+
+        <details class="acc" data-category="display">
+          <summary>[Halloween] จอดำหลังแฟลชเสร็จ</summary>
+          <div class="acc-body">
+            <ul>
+              <li>หากกดแฟลชเฉพาะโปรแกรมจะจอดำเป็นปกติ ต้องกด <strong>"โปรแกรม + รูป + ค่า"</strong> และตรวจว่าติ๊กรูปอย่างน้อย 1 รูป</li>
+              <li>ตรวจสายต่อจอกลม GC9A01 ทั้ง 8 เส้น โดยเฉพาะ <code>VCC (3V3)</code>, <code>GND</code>, <code>CS (GPIO 7)</code>, <code>DC (GPIO 2)</code> และ <code>RES (GPIO 3)</code></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acc" data-category="display">
+          <summary>สีแดงกับสีน้ำเงินสลับกัน หรือภาพเป็นริ้ว</summary>
+          <div class="acc-body">
+            <p><strong>Halloween Eyes:</strong> สลับตัวเลือก <code>BGR</code> ในหน้า Eye Studio แล้วกด "อัปเดตเฉพาะรูปและค่า"</p>
+            <p><strong>Dasai Eyes:</strong> สายจัมเปอร์อาจยาวเกินไปหรือหลวม ลองเปลี่ยนใช้สายที่สั้นและแน่นขึ้น</p>
+          </div>
+        </details>
+
+        <details class="acc" data-category="display">
+          <summary>ภาพกลับด้านหรือเอียงไม่ตรงแนวที่ติดตั้ง</summary>
+          <div class="acc-body">
+            <p><strong>Dasai Eyes:</strong> เชื่อม Wi-Fi <code>DasaiEyes</code> เข้า <code>http://192.168.4.1</code> แล้วกดปุ่มหมุนจอ <code>0° / 90° / 180° / 270°</code></p>
+            <p><strong>Halloween Eyes:</strong> เปลี่ยนค่า "หมุนจอ" ของบอร์ดนั้นใน Eye Studio แล้วกด "อัปเดตเฉพาะรูปและค่า (เร็ว)"</p>
+          </div>
+        </details>
+
+        <details class="acc" data-category="wifi">
+          <summary>[Dasai] ไม่มีเสียงออกจากลำโพง</summary>
+          <div class="acc-body">
+            <p>ตรวจสายแอมป์ MAX98357A ทั้ง 3 เส้น <code>BCLK (IO4)</code>, <code>LRC (IO5)</code>, <code>DIN (IO6)</code> ตรวจไฟเลี้ยง <code>VIN (5V)</code> และเช็กว่าขา <code>SD</code> ปล่อยลอย (ห้ามต่อลง GND)</p>
+          </div>
+        </details>
+
+        <details class="acc" data-category="wifi">
+          <summary>เชื่อม Wi-Fi ของบอร์ดแล้ว แต่เปิด http://192.168.4.1 ไม่ได้</summary>
+          <div class="acc-body">
+            <ol>
+              <li>ต้องพิมพ์ <code>http://192.168.4.1</code> ด้วยตัวเอง (ห้ามเป็น <code>https://</code>)</li>
+              <li><strong>ปิดข้อมูลมือถือ (4G/5G) ชั่วคราว</strong> เพราะมือถือหลายรุ่นจะสลับกลับไปใช้เน็ตมือถือเมื่อเห็นว่า Wi-Fi ไม่มีอินเทอร์เน็ต</li>
+              <li>สำหรับ Dasai Eyes อย่าลืมกดปุ่ม <code>RST</code> 1 ครั้งหลังแฟลชเสร็จ</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="acc" data-category="sync">
+          <summary>[Halloween] จอ SLAVE ไม่ขยับตาม MASTER</summary>
+          <div class="acc-body">
+            <p>เลข MAC ของ SLAVE ที่บันทึกใน MASTER อาจไม่ตรง ให้เสียบสาย USB เข้าบอร์ด <strong>SLAVE</strong> แล้วกดปุ่ม <strong>"อ่าน MAC ของบอร์ดที่เสียบอยู่"</strong> ใน Eye Studio นำเลข MAC แบบ <code>AA:BB:CC:DD:EE:FF</code> ไปใส่ในช่อง MAC แล้วแฟลชบอร์ด MASTER ใหม่</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p style="margin:0;">กลับไปหน้าหลัก <a href="index.html">Eyes Flasher</a> • <a href="dasai.html">Dasai Eyes</a> • <a href="halloween.html">Halloween Eyes</a></p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
